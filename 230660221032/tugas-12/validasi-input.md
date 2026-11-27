@@ -25,6 +25,6 @@
   - `lib/main.dart` (method `_bukaFormTambahJadwal`): Menghubungkan validator ke widget `Form` menggunakan `GlobalKey<FormState>` dengan `AutovalidateMode.onUserInteraction`.
   - `lib/services/file_naskah_service.dart` dan `lib/services/integrasi_service.dart`: Memvalidasi format/ukuran file naskah serta syarat kelengkapan naskah sebelum status berubah ke *Tayang*.
 - **Cara Menguji Kondisi Gagal dan Berhasil:**
-  1. Jalankan `flutter run -d chrome`, lalu klik tombol **Tambah Jadwal** di pojok kanan atas.
-  2. **Uji Gagal:** Klik **Simpan Jadwal** saat semua kolom kosong (muncul pesan wajib diisi), masukkan email tanpa `@` (muncul error format email), masukkan tanggal kemarin seperti `2025-01-01` (muncul error tanggal lampau), dan masukkan tanda `<script>` pada catatan (muncul error karakter `<` atau `>`).
-  3. **Uji Berhasil:** Isi seluruh kolom sesuai aturan (contoh: Judul `Bincang Kampus Sore`, Email `pj.redaksi@unsap.ac.id`, Tanggal `2026-12-10`), lalu klik **Simpan Jadwal** — kartu jadwal baru berhasil ditambahkan ke daftar.
+  - Jalankan `flutter run -d chrome`, lalu klik tombol **Tambah Jadwal** di pojok kanan atas.
+  - **Uji Gagal:** Klik **Simpan Jadwal** saat semua kolom kosong (muncul pesan wajib diisi), masukkan email tanpa `@` (muncul error format email), masukkan tanggal kemarin seperti `2025-01-01` (muncul error tanggal lampau), dan masukkan tanda `<script>` pada catatan (muncul error karakter `<` atau `>`).
+  - **Uji Berhasil:** Isi seluruh kolom sesuai aturan (contoh: Judul `Bincang Kampus Sore`, Email `pj.redaksi@unsap.ac.id`, Tanggal `2026-12-10`), lalu klik **Simpan Jadwal** — kartu jadwal baru berhasil ditambahkan ke daftar.

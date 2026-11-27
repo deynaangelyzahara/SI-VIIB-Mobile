@@ -18,9 +18,9 @@
 - **Risiko yang Terjadi:**
   Endpoint `http://` mengirim data dalam bentuk teks biasa (*plaintext*) tanpa enkripsi. Jika mahasiswa mengakses aplikasi lewat Wi-Fi publik kampus, pihak lain di jaringan yang sama bisa menyadap lalu lintas data, membaca token login, lalu memakai token tersebut untuk masuk ke akun korban.
 - **Perbaikan yang Harus Dilakukan:**
-  1. Mengganti seluruh alamat endpoint menjadi **`https://`** supaya komunikasi terenkripsi menggunakan TLS.
-  2. Memastikan aplikasi tidak mematikan validasi sertifikat SSL/TLS server.
-  3. Mengirim token lewat header HTTP (`Authorization: Bearer <token>`), bukan lewat URL, agar tidak ikut tersimpan di riwayat browser atau log server.
+  * Mengganti seluruh alamat endpoint menjadi **`https://`** supaya komunikasi terenkripsi menggunakan TLS.
+  * Memastikan aplikasi tidak mematikan validasi sertifikat SSL/TLS server.
+  * Mengirim token lewat header HTTP (`Authorization: Bearer <token>`), bukan lewat URL, agar tidak ikut tersimpan di riwayat browser atau log server.
 
 ## Soal 3 — Secure Storage
 - **Alasan Token Disimpan di Penyimpanan Aman Platform:**
@@ -34,20 +34,20 @@
 - **Analisis Masalah:**
   Meminta izin kamera sejak aplikasi pertama kali dibuka melanggar prinsip ***least privilege*** (meminta akses seminimal mungkin sesuai kebutuhan). Pengguna belum tahu untuk apa kamera digunakan sehingga cenderung langsung menekan **Tolak (Deny)**. Akibatnya, saat pengguna benar-benar membuka form absensi selfie, fitur kamera justru gagal berjalan.
 - **Alur Permission yang Lebih Tepat:**
-  1. **Minta izin saat dibutuhkan (*just-in-time*):** Munculkan dialog izin kamera hanya ketika mahasiswa membuka form absensi dan menekan tombol **Ambil Foto**.
-  2. **Beri penjelasan singkat:** Tampilkan keterangan tujuan penggunaan kamera (misalnya untuk verifikasi kehadiran) sebelum dialog izin muncul.
-  3. **Tangani kondisi ditolak:** Jika pengguna menolak izin, tangkap error-nya agar aplikasi tidak *crash*, lalu tampilkan pesan arahan untuk mengaktifkan izin kamera di pengaturan perangkat.
+  * **Minta izin saat dibutuhkan (*just-in-time*):** Munculkan dialog izin kamera hanya ketika mahasiswa membuka form absensi dan menekan tombol **Ambil Foto**.
+  * **Beri penjelasan singkat:** Tampilkan keterangan tujuan penggunaan kamera (misalnya untuk verifikasi kehadiran) sebelum dialog izin muncul.
+  * **Tangani kondisi ditolak:** Jika pengguna menolak izin, tangkap error-nya agar aplikasi tidak *crash*, lalu tampilkan pesan arahan untuk mengaktifkan izin kamera di pengaturan perangkat.
 
 ## Soal 5 — Security Checklist
 Lima pemeriksaan keamanan pada aplikasi **Absensi Kampus** beserta buktinya:
 
-1. **Input wajib dan format data divalidasi pada form**
-   - **Bukti:** Kode fungsi `validator` pada `TextFormField` (cek kolom kosong dan format NIM) serta hasil pengujian form saat menampilkan pesan error merah ketika input salah.
-2. **Komunikasi API menggunakan protokol terenkripsi HTTPS**
-   - **Bukti:** Konfigurasi variabel `baseUrl` pada file service jaringan yang menggunakan awalan `https://`.
-3. **Token dan kredensial tidak ditulis di source code maupun log**
-   - **Bukti:** Hasil pengecekan seluruh file di folder `lib/` dan tampilan konsol log saat aplikasi dijalankan yang bebas dari teks token atau password.
-4. **Permission perangkat diminta sesuai fitur yang dipakai**
-   - **Bukti:** Kode pemanggilan izin kamera dan lokasi yang diletakkan di dalam tombol **Absen Sekarang**, bukan di halaman awal (`main.dart`).
-5. **Pesan error ramah pengguna dan tidak membocorkan detail teknis**
-   - **Bukti:** Blok `try-catch` yang menampilkan pesan sederhana seperti *"Gagal mengirim absensi, periksa koneksi internet"* tanpa menampilkan *stack trace* atau pesan error database ke layar.
+* **Input wajib dan format data divalidasi pada form**
+  **Bukti:** Kode fungsi `validator` pada `TextFormField` (cek kolom kosong dan format NIM) serta hasil pengujian form saat menampilkan pesan error merah ketika input salah.
+* **Komunikasi API menggunakan protokol terenkripsi HTTPS**
+  **Bukti:** Konfigurasi variabel `baseUrl` pada file service jaringan yang menggunakan awalan `https://`.
+* **Token dan kredensial tidak ditulis di source code maupun log**
+  **Bukti:** Hasil pengecekan seluruh file di folder `lib/` dan tampilan konsol log saat aplikasi dijalankan yang bebas dari teks token atau password.
+* **Permission perangkat diminta sesuai fitur yang dipakai**
+  **Bukti:** Kode pemanggilan izin kamera dan lokasi yang diletakkan di dalam tombol **Absen Sekarang**, bukan di halaman awal (`main.dart`).
+* **Pesan error ramah pengguna dan tidak membocorkan detail teknis**
+  **Bukti:** Blok `try-catch` yang menampilkan pesan sederhana seperti *"Gagal mengirim absensi, periksa koneksi internet"* tanpa menampilkan *stack trace* atau pesan error database ke layar.
